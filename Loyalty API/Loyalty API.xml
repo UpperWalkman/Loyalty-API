@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Loyalty API</name>
+    </assembly>
+    <members>
+        <member name="T:Loyalty_API.Controllers.ArticuloController">
+            <summary>
+            Controlador articulo
+            </summary>
+        </member>
+        <member name="T:Loyalty_API.Controllers.ArticuloTiendaController">
+            <summary>
+            Controlador tienda
+            </summary>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ArticuloTiendaController.#ctor(Loyalty.Bussiness.Service.Articulo_TiendaService)">
+            <summary>
+            Servicio articulo-tienda
+            </summary>
+            <param name="service"></param>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ArticuloTiendaController.NewArticuloTienda(Loyalty.Entitys.Clases.Dto.ArticuloDto)">
+            <summary>
+            Se agrega la relacion articulo - tienda
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Loyalty_API.Controllers.ClienteArticuloController">
+            <summary>
+            Controlador tienda
+            </summary>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClienteArticuloController.#ctor(Loyalty.Bussiness.Service.ClienteArticuloService)">
+            <summary>
+            Servicio para Articulo-clientes
+            </summary>
+            <param name="service"></param>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClienteArticuloController.NewClienteArticulo(Loyalty.Entitys.Clases.Dto.ClienteArticuloDto)">
+            <summary>
+            Aqui se agrega la relación de un nuevo cliente-articulo
+            </summary>
+            <param name="dto"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClienteArticuloController.GetClienteByIdArticulo(System.Int32)">
+            <summary>
+            Aqui se obtiene la consulta de la relacion de los clientes relacionados al articulo por el Id
+            </summary>
+            <param name="idArticulo"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClienteArticuloController.GetArticuloByIdCliente(System.Int32)">
+            <summary>
+            Aqui se obtiene la consulta de la relacion de los articulos relacionados al cliente por el Id
+            </summary>
+            <param name="idCliente"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClienteArticuloController.Delete(System.Int32)">
+            <summary>
+            Aqui se elimina la relacion cliente-articulo
+            </summary>
+            <param name="idClienteArticulo"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Loyalty_API.Controllers.ClientesController">
+            <summary>
+            Controlador clientes
+            </summary>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClientesController.#ctor(Loyalty.Bussiness.Service.ClienteService)">
+            <summary>
+            Servicio para clientes
+            </summary>
+            <param name="service"></param>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClientesController.Get">
+            <summary>
+            Obtiene todos los clientes
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClientesController.GetById(System.Int32)">
+            <summary>
+            Obtiene clientes en especifico por su Id
+            </summary>
+            <param name="idCliente"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClientesController.NewClient(Loyalty.Entitys.Clases.Clientes)">
+            <summary>
+            Agregar un nuevo cliente en BD
+            </summary>
+            
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClientesController.UpdateClient(Loyalty.Entitys.Clases.Clientes)">
+            <summary>
+            Actualizo los datos de un cliente en BD
+            </summary>
+            
+        </member>
+        <member name="M:Loyalty_API.Controllers.ClientesController.DeleteClient(System.Int32)">
+            <summary>
+            Elimino el cliente en BD
+            </summary>
+            
+        </member>
+        <member name="T:Loyalty_API.Controllers.TiendaController">
+            <summary>
+            Controlador tienda
+            </summary>
+        </member>
+    </members>
+</doc>

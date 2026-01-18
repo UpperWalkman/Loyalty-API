@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <RootNamespace>Loyalty_API</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DocumentationFile>C:\Users\Upper\source\repos\Loyalty API\Loyalty API\Loyalty API.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Loyalty.Bussiness\Loyalty.Bussiness.csproj" />
+    <ProjectReference Include="..\Loyalty.Data\Loyalty.Data.csproj" />
+    <ProjectReference Include="..\Loyalty.Entitys\Loyalty.Entitys.csproj" />
+  </ItemGroup>
+
+
+</Project>
