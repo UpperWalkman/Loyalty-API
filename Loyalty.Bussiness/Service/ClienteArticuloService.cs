@@ -14,8 +14,13 @@ namespace Loyalty.Bussiness.Service
     {
         private readonly LoyaltyDbContext _context;
 
+        public ClienteArticuloService(LoyaltyDbContext context)
+        {
+            _context = context;
+        }
+
         /// <summary>
-        /// Logica para agregar el cliente con el articulo
+        /// Creacion de cliente articulo
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>

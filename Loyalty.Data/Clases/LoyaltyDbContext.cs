@@ -7,7 +7,7 @@ using System.Text;
 namespace Loyalty.Data.Clases
 {
     /// <summary>
-    /// 
+    /// conexion a tablas
     /// </summary>
     public class LoyaltyDbContext : DbContext
     {

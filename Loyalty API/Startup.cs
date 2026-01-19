@@ -85,6 +85,7 @@ namespace Loyalty_API
             }
 
             //app.UseHttpsRedirection();
+            app.UseStaticFiles();
 
             app.UseCors("Angular");
 

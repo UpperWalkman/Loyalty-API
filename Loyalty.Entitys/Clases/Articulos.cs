@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.IO;
 using System.Text;
 
 namespace Loyalty.Entitys.Clases
@@ -27,7 +28,7 @@ namespace Loyalty.Entitys.Clases
         /// <summary>
         /// Precio del articulo
         /// </summary>
-        public float Precio { get; set; }
+        public decimal Precio { get; set; }
         /// <summary>
         /// Direccion de la imagen del articulo
         /// </summary>

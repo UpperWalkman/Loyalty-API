@@ -1,5 +1,6 @@
 ﻿using Loyalty.Data.Clases;
 using Loyalty.Entitys.Clases;
+using Loyalty.Entitys.Clases.Dto;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -45,11 +46,17 @@ namespace Loyalty.Bussiness.Service
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public async Task<Tienda> InsertNewTienda(Tienda request)
+        public async Task<bool> InsertNewTienda(TiendaDto dto)
         {
-            _context.Tienda.Add(request);
-            await _context.SaveChangesAsync();
-            return request;
+            var tienda = new Tienda
+            {
+                Direccion = dto.Direccion,
+                Sucursal = dto.Sucursal,
+            };
+
+            _context.Tienda.Add(tienda);
+            var result = await _context.SaveChangesAsync();
+            return (result != 0);
         }
 
         /// <summary>
@@ -57,15 +64,15 @@ namespace Loyalty.Bussiness.Service
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public async Task<Tienda> UpdateTienda(Tienda request)
+        public async Task<Tienda> UpdateTienda(TiendaDto dto)
         {
-            var tienda = await _context.Tienda.FirstOrDefaultAsync(c => c.IdTienda == request.IdTienda && !c.Deleted);
+            var tienda = await _context.Tienda.FirstOrDefaultAsync(c => c.IdTienda == dto.IdTienda && !c.Deleted);
 
             if (tienda == null)
                 return null;
 
-            tienda.Sucursal = request.Sucursal;
-            tienda.Direccion = request.Direccion;
+            tienda.Sucursal = dto.Sucursal;
+            tienda.Direccion = dto.Direccion;
 
             await _context.SaveChangesAsync();
             return tienda;

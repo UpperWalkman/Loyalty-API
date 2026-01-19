@@ -14,6 +14,10 @@ namespace Loyalty_API.Controllers
     {
         private readonly UsuariosService _service;
 
+        /// <summary>
+        /// Servicio de Usuarios
+        /// </summary>
+        /// <param name="service"></param>
         public UsuariosController(UsuariosService service) 
         {
             _service = service;

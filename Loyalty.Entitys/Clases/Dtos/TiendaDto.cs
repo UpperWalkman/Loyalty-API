@@ -7,6 +7,10 @@ namespace Loyalty.Entitys.Clases.Dto
     public class TiendaDto
     {
         /// <summary>
+        /// Id de la Tienda
+        /// </summary>
+        public int IdTienda { get; set; }
+        /// <summary>
         /// Nombre de la sucursal
         /// </summary>
         public string Sucursal { get; set; }

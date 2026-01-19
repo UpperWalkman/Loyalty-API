@@ -1,11 +1,14 @@
 ﻿using Loyalty.Data.Clases;
 using Loyalty.Entitys.Clases;
+using Loyalty.Entitys.Clases.Dto;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+
 
 namespace Loyalty.Bussiness.Service
 {
@@ -24,9 +27,17 @@ namespace Loyalty.Bussiness.Service
         /// <returns></returns>
         public async Task<List<Articulos>> GetArticulo()
         {
-            var cliente = await _context.Articulos.Where(c => !c.Deleted)
+            try
+            {
+                var articulos = await _context.Articulos.Where(x => !x.Deleted)
                        .ToListAsync();
-            return cliente;
+                return articulos;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return null;
+            }
         }
 
         /// <summary>
@@ -39,17 +50,42 @@ namespace Loyalty.Bussiness.Service
             return await _context.Articulos.Where(x => x.IdArticulo == IdArticulo && !x.Deleted)
                        .ToListAsync();
         }
+        /// <summary>
+        /// aqui ubico las imagenes guardadas en la carpeta resources
+        /// </summary>
+        /// <param name="IdArticulo"></param>
+        /// <returns></returns>
+        public async Task<string> ViewImage(int IdArticulo)
+        {
+            var result = await _context.Articulos.Where(x => x.IdArticulo == IdArticulo && !x.Deleted)
+                .Select(x => x.Imagen).FirstOrDefaultAsync();
+
+            return result;
+        }
 
         /// <summary>
         /// Agrega un nuevo articulo en BD
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public async Task<Articulos> InsertNewArticulo(Articulos request)
+        public async Task<bool> InsertNewArticulo(ArticuloDto Dto)
         {
-            _context.Articulos.Add(request);
-            await _context.SaveChangesAsync();
-            return request;
+            string path = $"{Environment.CurrentDirectory}\\wwwroot\\images\\{Dto.Imagen}";
+            File.WriteAllBytes(path, Dto.File);
+
+            var articulo = new Articulos
+            {
+                Codigo = Dto.Codigo,
+                Descripcion = Dto.Descripcion,
+                Imagen = Dto.Imagen,
+                Precio = Dto.Precio,
+                Stock = Dto.Stock,
+                Deleted = false
+            };
+
+            _context.Articulos.Add(articulo);
+            var result = await _context.SaveChangesAsync();
+            return (result > 0);
         }
 
         /// <summary>
@@ -57,21 +93,28 @@ namespace Loyalty.Bussiness.Service
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public async Task<Articulos> UpdateArticulo(Articulos request)
+        public async Task<bool> UpdateArticulo(ArticuloDto dto)
         {
-            var articulo = await _context.Articulos.FirstOrDefaultAsync(x => x.IdArticulo == request.IdArticulo && !x.Deleted);
+            var articulo = await _context.Articulos.FirstOrDefaultAsync(x => x.IdArticulo == dto.IdArticulo && !x.Deleted);
 
             if (articulo == null)
-                return null;
+                return false;
 
-            articulo.Codigo = request.Codigo;
-            articulo.Descripcion = request.Descripcion;
-            articulo.Precio = request.Precio;
-            articulo.Imagen = request.Imagen;
-            articulo.Stock = request.Stock;
+            string path = string.Empty;
+            if (dto.File != null)
+            {
+                path = $"{Environment.CurrentDirectory}\\Resources\\{dto.Imagen}";
+                File.WriteAllBytes(path, dto.File);
+                articulo.Imagen = dto.Imagen;
+            }
 
-            await _context.SaveChangesAsync();
-            return articulo;
+            articulo.Codigo = dto.Codigo;
+            articulo.Descripcion = dto.Descripcion;
+            articulo.Precio = dto.Precio;
+            articulo.Stock = dto.Stock;
+
+            var result = await _context.SaveChangesAsync();
+            return (result > 0);
         }
 
         /// <summary>

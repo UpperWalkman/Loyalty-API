@@ -11,6 +11,10 @@ namespace Loyalty.Entitys.Clases.Dto
         /// </summary>
         public int IdTienda { get; set; }
         /// <summary>
+        /// Id del articulo Articulo
+        /// </summary>
+        public int IdArticulo { get; set; }
+        /// <summary>
         /// Codigo del articulo
         /// </summary>
         public string Codigo { get; set; }
@@ -21,11 +25,15 @@ namespace Loyalty.Entitys.Clases.Dto
         /// <summary>
         /// Precio del articulo
         /// </summary>
-        public float Precio { get; set; }
+        public decimal Precio { get; set; }
         /// <summary>
         /// Direccion de la imagen del articulo
         /// </summary>
         public string Imagen { get; set; }
+        /// <summary>
+        /// bytes de la imagen
+        /// </summary>
+        public byte[] File { get; set; }
         /// <summary>
         /// Stock del articulo
         /// </summary>
