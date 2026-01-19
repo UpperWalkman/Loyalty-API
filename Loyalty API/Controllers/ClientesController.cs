@@ -42,8 +42,8 @@ namespace Loyalty_API.Controllers
         /// </summary>
         /// <param name="idCliente"></param>
         /// <returns></returns>
-        [HttpGet("GetById/{id}")]
-        public async Task<IActionResult> GetById([FromBody] int idCliente)
+        [HttpGet("GetById/{idCliente}")]
+        public async Task<IActionResult> GetById(int idCliente)
         {
             var clientes = await _service.GetClientesById(idCliente);
             return Ok(clientes);

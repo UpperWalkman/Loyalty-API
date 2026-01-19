@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Text;
 
 namespace Loyalty.Entitys.Clases
@@ -7,11 +9,14 @@ namespace Loyalty.Entitys.Clases
     /// <summary>
     /// Clase de entidades para Articulo-Tienda
     /// </summary>
+    [Table("Articulo_Tienda")]
     public class ArticuloTienda
     {
         /// <summary>
         /// Id para Articulo-Tienda
         /// </summary>
+        /// 
+        [Key]
         public int IdArticuloTienda { get; set; }
 
         /// <summary>

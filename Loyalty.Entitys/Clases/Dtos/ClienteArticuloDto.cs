@@ -15,6 +15,18 @@ namespace Loyalty.Entitys.Clases.Dto
         /// </summary>
         public int IdArticulo { get; set; }
         /// <summary>
+        /// Id de la tienda
+        /// </summary>
+        public int IdTienda { get; set; }
+        /// <summary>
+        /// stock de los articulos
+        /// </summary>
+        public int Stock { get; set; }
+        /// <summary>
+        /// Cantidad de los articulos
+        /// </summary>
+        public int Cantidad { get; set; }
+        /// <summary>
         /// Nombre del cliente
         /// </summary>
         public string Nombre { get; set; }

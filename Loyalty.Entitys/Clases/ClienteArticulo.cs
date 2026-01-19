@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Loyalty.Entitys.Clases
 {
+    [Table("Cliente_Articulo")]
     public class ClienteArticulo
     {
         /// <summary>

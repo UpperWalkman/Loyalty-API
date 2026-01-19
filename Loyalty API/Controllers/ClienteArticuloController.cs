@@ -12,7 +12,7 @@ namespace Loyalty_API.Controllers
     /// Controlador tienda
     /// </summary>
     [ApiController]
-    [Route("api/clientearticulo")]
+    [Route("api/clientearticulo/")]
     public class ClienteArticuloController : ControllerBase
     {
         private readonly ClienteArticuloService _service;
@@ -31,8 +31,8 @@ namespace Loyalty_API.Controllers
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
-        [HttpPost]
-        public async Task<IActionResult> NewClienteArticulo([FromBody] ClienteArticuloDto dto)
+        [HttpPost("NewClienteArticulo")]
+        public async Task<IActionResult> NewClienteArticulo([FromBody] List<ClienteArticuloDto> dto)
         {
             var result = await _service.CreateClienteArticulo(dto);
             return Ok(result);

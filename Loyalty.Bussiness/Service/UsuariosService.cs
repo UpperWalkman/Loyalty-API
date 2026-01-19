@@ -25,13 +25,26 @@ namespace Loyalty.Bussiness.Service
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
-        public async Task<bool> AuthUser(AuthUserDto dto)
+        public async Task<ResponseAuth> AuthUser(AuthUserDto dto)
         {
             var usuario = await _context.Usuarios.Where(x => x.Email == dto.Email && x.Password == dto.Contrasenia && !x.Deleted)
                 .ToListAsync();
-            if(usuario.Count > 0 )
-                return true;
-            return false;
+
+            var response = new ResponseAuth
+            {
+                success = false,
+                usuarios = 0
+            };
+
+            if (usuario.Count > 0)
+            {
+                response.success = true;
+                response.usuarios = usuario[0].IdCliente;
+
+                return response;
+            }
+            
+            return response;
         }
 
         /// <summary>

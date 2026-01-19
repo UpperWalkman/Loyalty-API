@@ -71,5 +71,17 @@ namespace Loyalty_API.Controllers
             var result = await _service.UpdateTienda(dto);
             return Ok(result);
         }
+
+        /// <summary>
+        /// Aqui se elimina la tienda por medio de su Id
+        /// </summary>
+        /// <param name="idTienda"></param>
+        /// <returns></returns>
+        [HttpDelete("DeleteTienda/{idTienda}")]
+        public async Task<IActionResult> DeleteTienda(int idTienda)
+        {
+            var result = await _service.DeleteTienda(idTienda);
+            return Ok(result);
+        }
     }
 }

@@ -103,5 +103,6 @@ namespace Loyalty_API.Controllers
             var base64Url = $"data:image/jpeg;base64,{path}";
             return Ok(new { result, ImagenBase64 = base64Url });
         }
+
     }
 }

@@ -1,9 +1,11 @@
 ﻿using Loyalty.Data.Clases;
 using Loyalty.Entitys.Clases;
 using Loyalty.Entitys.Clases.Dto;
+using Loyalty.Entitys.Clases.Dtos;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -24,39 +26,60 @@ namespace Loyalty.Bussiness.Service
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
-        public async Task<Articulos> NewArticuloWithTienda(ArticuloDto dto)
+        public async Task<bool> NewArticuloWithTienda(List<ArticuloDto> dto)
         {
             // Validar tienda
-            var tienda = await _context.Tienda
-                .FirstOrDefaultAsync(x => x.IdTienda == dto.IdTienda && !x.Deleted);
-
-            if (tienda == null)
-                throw new Exception("Tienda no existe");
-
-            var articulo = new Articulos
+            using (var transaction = await _context.Database.BeginTransactionAsync())
             {
-                Codigo = dto.Codigo,
-                Descripcion = dto.Descripcion,
-                Precio = dto.Precio,
-                Stock = dto.Stock,
-                Deleted = false
-            };
+                try
+                {
+                    for(int i = 0; i < dto.Count; i++)
+                    {
+                        var tienda = await _context.Tienda
+                     .FirstOrDefaultAsync(x => x.IdTienda == dto[i].IdTienda && !x.Deleted);
 
-            _context.Articulos.Add(articulo);
-            await _context.SaveChangesAsync();
+                        if (tienda == null)
+                            throw new Exception("Tienda no existe");
 
-            var relacion = new ArticuloTienda
-            {
-                IdArticulo = articulo.IdArticulo,
-                IdTienda = tienda.IdTienda,
-                Fecha = DateTime.UtcNow,
-                Deleted = false
-            };
+                        var relationTienda = await _context.ArticuloTienda.FirstOrDefaultAsync(x => x.IdTienda == dto[i].IdTienda && !x.Deleted);
+                        if (relationTienda != null) continue;
 
-            _context.Set<ArticuloTienda>().Add(relacion);
-            await _context.SaveChangesAsync();
+                        var articulo = new Articulos
+                        {
+                            IdArticulo = dto[i].IdArticulo,
+                            Codigo = dto[i].Codigo,
+                            Descripcion = dto[i].Descripcion,
+                            Precio = dto[i].Precio,
+                            Stock = dto[i].Stock,
+                            Deleted = false
+                        };
 
-            return articulo;
+                        //_context.Articulos.Add(articulo);
+                        //await _context.SaveChangesAsync();
+
+                        var relacion = new ArticuloTienda
+                        {
+                            IdArticulo = articulo.IdArticulo,
+                            IdTienda = tienda.IdTienda,
+                            Fecha = DateTime.UtcNow,
+                            Deleted = false
+                        };
+
+                        _context.Set<ArticuloTienda>().Add(relacion);
+                        await _context.SaveChangesAsync();
+                        
+                    }
+                    await transaction.CommitAsync();
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    Console.Write(ex.Message);
+                    await transaction.RollbackAsync();
+                    return false;
+                }
+            }
+            
         }
 
         /// <summary>
@@ -64,12 +87,54 @@ namespace Loyalty.Bussiness.Service
         /// </summary>
         /// <param name="idArticulo"></param>
         /// <returns></returns>
-        public async Task<List<ArticuloTienda>> GetTiendaByArticulo(int idTienda)
+        public async Task<List<Articulos>> GetTiendaAndArticulo(int idTienda)
         {
-            return await _context.Set<ArticuloTienda>()
-                .Include(x => x.Tienda)
-                .Where(x => x.IdTienda == idTienda && !x.Deleted)
-                .ToListAsync();
+            try
+            {
+                //primero busco la tienda
+                var tiendas = await _context.Tienda.Where(x => x.IdTienda == idTienda && !x.Deleted).ToListAsync();
+                if (tiendas.Count == 0) return null;
+                //ubico que relaciones hay
+                var articulos = await _context.ArticuloTienda.Where(x => x.IdTienda == idTienda && !x.Deleted)
+                    .Select(x => x.Articulo).Where(a => !a.Deleted).ToListAsync();
+
+                return articulos;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Aqui obtengo todos los Articulos con sus tiendas
+        /// </summary>
+        /// <returns></returns>
+        public async Task<List<ArticuloTiendaDto>> GetAllArticulosTienda() {
+            try
+            {
+                var data = await _context.ArticuloTienda
+                    .Where(at => !at.Deleted
+                        && !at.Tienda.Deleted && !at.Articulo.Deleted)
+                    .Select(at => new ArticuloTiendaDto
+                    {
+                        Tienda = at.Tienda.Sucursal,
+                        IdTienda = at.IdTienda,
+                        Articulo = at.Articulo.Descripcion,
+                        IdArticulo = at.IdArticulo,
+                        Precio = at.Articulo.Precio,
+                        Stock = at.Articulo.Stock,
+                        Imagen = at.Articulo.Imagen
+                    }).ToListAsync();
+
+                return data;
+            }
+            catch (Exception ex)
+            {
+                Console.Write(ex.Message);
+                return null;
+            }
         }
 
         /// <summary>

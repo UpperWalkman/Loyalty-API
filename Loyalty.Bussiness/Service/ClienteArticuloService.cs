@@ -24,32 +24,53 @@ namespace Loyalty.Bussiness.Service
         /// </summary>
         /// <param name="dto"></param>
         /// <returns></returns>
-        public async Task<ClienteArticulo> CreateClienteArticulo(ClienteArticuloDto dto)
+        public async Task<bool> CreateClienteArticulo(List<ClienteArticuloDto> dto)
         {
-            var cliente = await _context.Clientes
-                .FirstOrDefaultAsync(c => c.IdCliente == dto.IdCliente && !c.Deleted);
-
-            if (cliente == null)
-                throw new Exception("Cliente no existe");
-
-            var articulo = await _context.Articulos
-                .FirstOrDefaultAsync(a => a.IdArticulo == dto.IdArticulo && !a.Deleted);
-
-            if (articulo == null)
-                throw new Exception("Artículo no existe");
-
-            var relacion = new ClienteArticulo
+            using (var transaction = await _context.Database.BeginTransactionAsync())
             {
-                IdCliente = cliente.IdCliente,
-                IdArticulo = articulo.IdArticulo,
-                Fecha = DateTime.UtcNow,
-                Deleted = false
-            };
+                try
+                {
+                    for(int i = 0; i < dto.Count; i++)
+                    {
+                        var cliente = await _context.Clientes
+                    .FirstOrDefaultAsync(c => c.IdCliente == dto[i].IdCliente && !c.Deleted);
 
-            _context.Set<ClienteArticulo>().Add(relacion);
-            await _context.SaveChangesAsync();
+                        if (cliente == null)
+                            throw new Exception("Cliente no existe");
 
-            return relacion;
+                        var articulo = await _context.Articulos
+                            .FirstOrDefaultAsync(a => a.IdArticulo == dto[i].IdArticulo && !a.Deleted);
+
+                        if (articulo == null)
+                            throw new Exception("Artículo no existe");
+
+                        //aqui voy a restar el stock
+                        int nuevoStock = articulo.Stock - dto[i].Cantidad;
+                        articulo.Stock = nuevoStock;
+
+                        await _context.SaveChangesAsync();
+
+                        var relacion = new ClienteArticulo
+                        {
+                            IdCliente = cliente.IdCliente,
+                            IdArticulo = articulo.IdArticulo,
+                            Fecha = DateTime.UtcNow,
+                            Deleted = false
+                        };
+
+                        _context.Set<ClienteArticulo>().Add(relacion);
+                        await _context.SaveChangesAsync();
+                    }
+
+                    await transaction.CommitAsync();
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    await transaction.RollbackAsync();
+                    return false;
+                }
+            }
         }
 
         /// <summary>

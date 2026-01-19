@@ -17,6 +17,9 @@ namespace Loyalty.Data.Clases
         public DbSet<Tienda> Tienda { get; set; }
         public DbSet<Articulos> Articulos { get; set; }
         public DbSet<Usuarios> Usuarios { get; set; }
+        public DbSet<ArticuloTienda> ArticuloTienda { get; set; }
+        public DbSet<ClienteArticulo> ClienteArticulos { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
